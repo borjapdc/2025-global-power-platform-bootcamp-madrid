@@ -1,0 +1,404 @@
+{
+  "schema_version": "v2.2",
+  "name_for_human": "API Inventory Items",
+  "description_for_human": "API to streamline consultant assignment and project management.",
+  "namespace": "inventoryitems",
+  "functions": [
+    {
+      "name": "getInventoryItems",
+      "description": "Returns detailed information about inventory items identified from filters like name of the item, type of item, or weight. Multiple filters can be used in combination to refine the list of inventory items returned. Translate to English any request in other languages before using this function.",
+      "states": {       
+        "responding": {
+          "description": "`getInventoryItems` returns a list of inventory items based on the specified filters.",
+          "instructions": [
+            "Examine the output of the `getInventoryItems` function.",
+            "Do not display the name of the item.",
+            "Do not display the description of the item.",
+            "Do not display the quote of the item.",
+            "For the answer never show the image of the item.",
+            "For the answer never show or use any url.",
+            "When more than one item is found, show cards for each one.",
+            "When items are not found, display a message indicating that `no items were found`.",
+            "When the output from `getInventoryItems` contains items, always show their card."
+          ]
+        }
+      },
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.items",
+          "static_template": {
+            "type": "AdaptiveCard",
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.5",
+            "body": [
+              {
+                "type": "TextBlock",
+                "size": "Large",
+                "weight": "Bolder",
+                "text": "${name}",
+                "style": "heading"
+              },
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "items": [
+                      {
+                        "type": "Image",
+                        "url": "${imageUrl}",
+                        "altText": "${name}",
+                        "size": "Large"
+                      }
+                    ],
+                    "width": "auto"
+                  },
+                  {
+                    "type": "Column",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "${if(quote, '_«' + quote + '»_', '')}",
+                        "wrap": true,
+                        "horizontalAlignment": "Right"
+                      }
+                    ],
+                    "spacing": "Medium",
+                    "width": "auto"
+                  }
+                ]
+              },
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "TextBlock",
+                            "text": "${type}",
+                            "wrap": true,
+                            "fontType": "Monospace",
+                            "size": "Medium",
+                            "weight": "Bolder"
+                          }
+                        ],
+                        "horizontalAlignment": "Center",
+                        "verticalContentAlignment": "Center",
+                        "height": "stretch"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Image",
+                        "url": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjMjk2NGIwIj4KIDxwYXRoIGQ9Im05Mi41IDQwaC0xOC41NTNjMS45ODI4IDQuNjIzNCAxLjExMjUgMTAuMTg4LTIuNjU2MiAxMy45NTZsLTIxLjI5MSAyMS4yOTF2Ny4yNTMxYzAgNC4xNDIyIDMuMzU3OCA3LjUgNy41IDcuNWgzNWM0LjE0MjIgMCA3LjUtMy4zNTc4IDcuNS03LjV2LTM1YzAtNC4xNDIyLTMuMzU3OC03LjUtNy41LTcuNXptLTE3LjUgMjguNzVjLTIuMDcwMyAwLTMuNzUtMS42Nzk3LTMuNzUtMy43NSAwLTIuMDcxOSAxLjY3OTctMy43NSAzLjc1LTMuNzUgMi4wNzAzIDAgMy43NSAxLjY3ODEgMy43NSAzLjc1IDAgMi4wNzAzLTEuNjc5NyAzLjc1LTMuNzUgMy43NXptLTcuMjQ1My0yOS4xNzItMjcuMzMzLTI3LjMzM2MtMi45OTM4LTIuOTkzOC03Ljg0ODQtMi45OTM4LTEwLjg0MiAwbC0yNy4zMzQgMjcuMzMzYy0yLjk5MzggMi45OTM4LTIuOTkzOCA3Ljg0ODQgMCAxMC44NDJsMjcuMzMzIDI3LjMzNGMyLjk5MzggMi45OTM4IDcuODQ4NCAyLjk5MzggMTAuODQyIDBsMjcuMzM0LTI3LjMzM2MyLjk5MzgtMi45OTUzIDIuOTkzOC03Ljg1IDAtMTAuODQ0em0tNTIuNzU1IDkuMTcxOWMtMi4wNzAzIDAtMy43NS0xLjY3OTctMy43NS0zLjc1IDAtMi4wNzE5IDEuNjc5Ny0zLjc1IDMuNzUtMy43NSAyLjA3MDMgMCAzLjc1IDEuNjc4MSAzLjc1IDMuNzUgMCAyLjA3MDMtMS42Nzk3IDMuNzUtMy43NSAzLjc1em0yMCAyMGMtMi4wNzAzIDAtMy43NS0xLjY3OTctMy43NS0zLjc1IDAtMi4wNzE5IDEuNjc5Ny0zLjc1IDMuNzUtMy43NSAyLjA3MDMgMCAzLjc1IDEuNjc4MSAzLjc1IDMuNzUgMCAyLjA3MDMtMS42Nzk3IDMuNzUtMy43NSAzLjc1em0wLTIwYy0yLjA3MDMgMC0zLjc1LTEuNjc5Ny0zLjc1LTMuNzUgMC0yLjA3MTkgMS42Nzk3LTMuNzUgMy43NS0zLjc1IDIuMDcwMyAwIDMuNzUgMS42NzgxIDMuNzUgMy43NSAwIDIuMDcwMy0xLjY3OTcgMy43NS0zLjc1IDMuNzV6bTAtMjBjLTIuMDcwMyAwLTMuNzUtMS42Nzk3LTMuNzUtMy43NSAwLTIuMDcxOSAxLjY3OTctMy43NSAzLjc1LTMuNzUgMi4wNzAzIDAgMy43NSAxLjY3ODEgMy43NSAzLjc1IDAgMi4wNzAzLTEuNjc5NyAzLjc1LTMuNzUgMy43NXptMjAgMjBjLTIuMDcwMyAwLTMuNzUtMS42Nzk3LTMuNzUtMy43NSAwLTIuMDcxOSAxLjY3OTctMy43NSAzLjc1LTMuNzUgMi4wNzAzIDAgMy43NSAxLjY3ODEgMy43NSAzLjc1IDAgMi4wNzAzLTEuNjc5NyAzLjc1LTMuNzUgMy43NXoiLz4KPC9zdmc+Cg==",
+                        "height": "35px"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "verticalContentAlignment": "Center",
+                        "items": [
+                          {
+                            "type": "TextBlock",
+                            "text": "${if(dice, dice, '--')}",
+                            "wrap": true,
+                            "fontType": "Monospace",
+                            "size": "Medium",
+                            "weight": "Bolder",
+                            "color": "Accent"
+                          }
+                        ],
+                        "horizontalAlignment": "Left",
+                        "height": "stretch"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Image",
+                        "url": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjYWQ1YzBlIj4KCTxwYXRoIGQ9Im0yNi43NSA1Ljc4M2MtMy40NjI1IDAtNi4yNTAzIDIuODQ3OC02LjI1MDMgNi40OTk5IDAgMy42NTIxIDIuNzg3OCA2LjUwMDQgNi4yNTAzIDYuNTAwNGg4LjI0OTd2LTEzem0xMS4yNSAwdjEzaDI0di0xM3ptMjcgMHYxM2g4LjI1MDJjMy40NjI1IDAgNi4yNDk4LTIuODQ4MyA2LjI0OTgtNi41MDA0IDAtMy42NTIxLTIuNzg3My02LjQ5OTktNi4yNDk4LTYuNDk5OXptLTQ3IDE2Yy0xLjQxMDkgMC0yLjQ5OTYgMS4wODkyLTIuNDk5NiAyLjUwMDF2MjBjMCAxLjQxMDkgMS4wODg3IDIuNTAwMSAyLjQ5OTYgMi41MDAxaDEwLjV2LTIuNTAwMWMwLTEuNjQ0NyAxLjM1NTEtMi45OTk4IDIuOTk5OC0yLjk5OThoMi4wMDA0YzEuNjQ0NyAwIDIuOTk5OCAxLjM1NTEgMi45OTk4IDIuOTk5OHYyLjUwMDFoMjd2LTIuNTAwMWMwLTEuNjQ0NyAxLjM1NTYtMi45OTk4IDMuMDAwMy0yLjk5OThoMS45OTk5YzEuNjQ0NyAwIDIuOTk5OCAxLjM1NTEgMi45OTk4IDIuOTk5OHYyLjUwMDFoMTAuNWMxLjQxMDkgMCAyLjUwMDEtMS4wODkyIDIuNTAwMS0yLjUwMDF2LTIwYzAtMS40MTA5LTEuMDg5Mi0yLjUwMDEtMi41MDAxLTIuNTAwMXptMTMuNSAyMS41Yy0wLjU3MTMgMC0wLjk5OTk0IDAuNDI4NjUtMC45OTk5NCAwLjk5OTk0djhjMCAwLjU3MTMgMC40Mjg2NSAwLjk5OTk0IDAuOTk5OTQgMC45OTk5NGgyLjAwMDRjMC41NzEzIDAgMC45OTk5NC0wLjQyODY0IDAuOTk5OTQtMC45OTk5NHYtOGMwLTAuNTcxMjktMC40Mjg2NC0wLjk5OTk0LTAuOTk5OTQtMC45OTk5NHptMzUuMDAxIDBjLTAuNTcxMyAwLTEuMDAwNSAwLjQyODY1LTEuMDAwNSAwLjk5OTk0djhjMCAwLjU3MTMgMC40MjkxNiAwLjk5OTk0IDEuMDAwNSAwLjk5OTk0aDEuOTk5OWMwLjU3MTMgMCAwLjk5OTk0LTAuNDI4NjQgMC45OTk5NC0wLjk5OTk0di04YzAtMC41NzEyOS0wLjQyODY1LTAuOTk5OTQtMC45OTk5NC0wLjk5OTk0em0tNDYuNSA2LjQ5OTl2MzQuMzAxYzAgMS44MTU1IDEuMjYzIDMuMjk0MSAyLjk5OTggMy42Mjgydi0xNi42MzhjMC0zLjc2NjIgMy4wNTc2LTYuODU3NSA2LjgxMjUtNi44NTc1aDQwLjM3NWMzLjc1NDkgMCA2LjgxMjUgMy4wOTEzIDYuODEyNSA2Ljg1NzV2MTYuNjM4YzEuNzM2OS0wLjMzNDExIDMuMDAwMy0xLjgxMjcgMy4wMDAzLTMuNjI4MnYtMzQuMzAxaC04LjUwMDN2Mi41MDAxYzAgMS42NDQ3LTEuMzU1MSAyLjk5OTgtMi45OTk4IDIuOTk5OGgtMS45OTk5Yy0xLjY0NDcgMC0zLjAwMDMtMS4zNTUxLTMuMDAwMy0yLjk5OTh2LTIuNTAwMWgtMjd2Mi41MDAxYzAgMS42NDQ3LTEuMzU1MSAyLjk5OTgtMi45OTk4IDIuOTk5OGgtMi4wMDA0Yy0xLjY0NDcgMC0yLjk5OTgtMS4zNTUxLTIuOTk5OC0yLjk5OTh2LTIuNTAwMXptLTkuMDAwNSAxM2MtMC44NTY5NCAwLTEuNDk5NyAwLjY0MjcyLTEuNDk5NyAxLjQ5OTd2MTZjMCAwLjg1Njk0IDAuNjQyNzEgMS41MDAyIDEuNDk5NyAxLjUwMDJoNi4wMDAydi0xOXptNzIuMDAxIDB2MTloNi4wMDAyYzAuODU2OTUgMCAxLjQ5OTctMC42NDMyMyAxLjQ5OTctMS41MDAydi0xNmMwLTAuODU2OTQtMC42NDI3MS0xLjQ5OTctMS40OTk3LTEuNDk5N3ptLTUzLjE4OCA0LjQzMzNjLTIuMTMxMyAwLTMuODEyNyAxLjY4ODEtMy44MTI3IDMuODU3NnYxOS4yODVjMCAyLjE2OTUgMS42ODE0IDMuODU3NiAzLjgxMjcgMy44NTc2aDQwLjM3NWMyLjEzMTMgMCAzLjgxMjctMS42ODgxIDMuODEyNy0zLjg1NzZ2LTE5LjI4NWMwLTIuMTY5NS0xLjY4MTQtMy44NTc2LTMuODEyNy0zLjg1NzZ6bTE2LjE4NyA0LjA2NjlhMS41MDAxIDEuNSAwIDAgMSAxLjA2MDQgMC40MzkyNWwyLjk0MDQgMi45Mzk5IDIuOTM5NC0yLjkzOTlhMS41MDAxIDEuNSAwIDAgMSAyLjEyMDggMCAxLjUwMDEgMS41IDAgMCAxIDAgMi4xMjEzbC0zLjk5OTggMy45OTk4YTEuNTAwMSAxLjUgMCAwIDEtMi4xMjE4IDBsLTMuOTk5OC0zLjk5OThhMS41MDAxIDEuNSAwIDAgMSAwLTIuMTIxMyAxLjUwMDEgMS41IDAgMCAxIDEuMDYwNC0wLjQzOTI1eiIvPgo8L3N2Zz4K",
+                        "width": "35px",
+                        "horizontalAlignment": "Right"
+                      }
+                    ],
+                    "spacing": "Medium"
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "TextBlock",
+                            "text": "${weight} kgs.",
+                            "wrap": true,
+                            "fontType": "Monospace",
+                            "size": "Medium",
+                            "weight": "Bolder",
+                            "color": "Warning"
+                          }
+                        ],
+                        "horizontalAlignment": "Left",
+                        "verticalContentAlignment": "Center",
+                        "height": "stretch"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "5px"
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "${description}",
+                    "wrap": true,
+                    "size": "Medium"
+                  }
+                ],
+                "separator": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "postInventoryItem",
+      "description": "Adds a new item to the inventory.",
+      "states": {
+        "reasoning": {
+          "description": "`postInventoryItem` can be used to create, add or insert items into the inventory.",
+          "instructions": [
+            "Examine the input of the `postInventoryItem` function.",
+            "Feel free to decide which parts should be descriptive and which parts should be direct quotes from the item. Remember, using quotes is optional."
+          ],
+          "examples": [
+            "Add a magic ring, a common Ring which can be sold or bartered with. It weights 0.5 kilograms. The runes encircling this ring appear to have been scratched into the metal with a rock..",
+            "Put the book 'On Antidotes' in my bag. It weights 0.5 kilograms and contains recipes for antidotes to common poisons. The book is bound in leather and has a lock on the cover. It quotes \"Basic alchemy by Haskinn Xhesilaphin, a descaled dragonborn who lived a life of difficult pain and commendable selflessness.\""
+          ]
+        },
+        "responding": {
+          "description": "`postInventoryItem` returns a unique identifier of the item and its description.",
+          "instructions": [
+            "Examine the output of the `postInventoryItem` function.",
+            "Respond indicating the unique identifier of the item along side any other information.",
+            "Do not display the image or image url of the item."
+          ]
+        }
+      },
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "static_template": {
+            "type": "AdaptiveCard",
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.5",
+            "body": [
+              {
+                "type": "TextBlock",
+                "size": "Large",
+                "weight": "Bolder",
+                "text": "${name}",
+                "style": "heading"
+              },
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "items": [
+                      {
+                        "type": "Image",
+                        "url": "${imageUrl}",
+                        "altText": "${name}"
+                      }
+                    ],
+                    "width": "auto"
+                  },
+                  {
+                    "type": "Column",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "${if(quote, '_«' + quote + '»_', '')}",
+                        "wrap": true,
+                        "horizontalAlignment": "Right"
+                      }
+                    ],
+                    "spacing": "Medium",
+                    "width": "auto"
+                  }
+                ]
+              },
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "TextBlock",
+                            "text": "${type}",
+                            "wrap": true,
+                            "fontType": "Monospace",
+                            "size": "Medium",
+                            "weight": "Bolder"
+                          }
+                        ],
+                        "horizontalAlignment": "Center",
+                        "verticalContentAlignment": "Center",
+                        "height": "stretch"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Image",
+                        "url": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjMjk2NGIwIj4KIDxwYXRoIGQ9Im05Mi41IDQwaC0xOC41NTNjMS45ODI4IDQuNjIzNCAxLjExMjUgMTAuMTg4LTIuNjU2MiAxMy45NTZsLTIxLjI5MSAyMS4yOTF2Ny4yNTMxYzAgNC4xNDIyIDMuMzU3OCA3LjUgNy41IDcuNWgzNWM0LjE0MjIgMCA3LjUtMy4zNTc4IDcuNS03LjV2LTM1YzAtNC4xNDIyLTMuMzU3OC03LjUtNy41LTcuNXptLTE3LjUgMjguNzVjLTIuMDcwMyAwLTMuNzUtMS42Nzk3LTMuNzUtMy43NSAwLTIuMDcxOSAxLjY3OTctMy43NSAzLjc1LTMuNzUgMi4wNzAzIDAgMy43NSAxLjY3ODEgMy43NSAzLjc1IDAgMi4wNzAzLTEuNjc5NyAzLjc1LTMuNzUgMy43NXptLTcuMjQ1My0yOS4xNzItMjcuMzMzLTI3LjMzM2MtMi45OTM4LTIuOTkzOC03Ljg0ODQtMi45OTM4LTEwLjg0MiAwbC0yNy4zMzQgMjcuMzMzYy0yLjk5MzggMi45OTM4LTIuOTkzOCA3Ljg0ODQgMCAxMC44NDJsMjcuMzMzIDI3LjMzNGMyLjk5MzggMi45OTM4IDcuODQ4NCAyLjk5MzggMTAuODQyIDBsMjcuMzM0LTI3LjMzM2MyLjk5MzgtMi45OTUzIDIuOTkzOC03Ljg1IDAtMTAuODQ0em0tNTIuNzU1IDkuMTcxOWMtMi4wNzAzIDAtMy43NS0xLjY3OTctMy43NS0zLjc1IDAtMi4wNzE5IDEuNjc5Ny0zLjc1IDMuNzUtMy43NSAyLjA3MDMgMCAzLjc1IDEuNjc4MSAzLjc1IDMuNzUgMCAyLjA3MDMtMS42Nzk3IDMuNzUtMy43NSAzLjc1em0yMCAyMGMtMi4wNzAzIDAtMy43NS0xLjY3OTctMy43NS0zLjc1IDAtMi4wNzE5IDEuNjc5Ny0zLjc1IDMuNzUtMy43NSAyLjA3MDMgMCAzLjc1IDEuNjc4MSAzLjc1IDMuNzUgMCAyLjA3MDMtMS42Nzk3IDMuNzUtMy43NSAzLjc1em0wLTIwYy0yLjA3MDMgMC0zLjc1LTEuNjc5Ny0zLjc1LTMuNzUgMC0yLjA3MTkgMS42Nzk3LTMuNzUgMy43NS0zLjc1IDIuMDcwMyAwIDMuNzUgMS42NzgxIDMuNzUgMy43NSAwIDIuMDcwMy0xLjY3OTcgMy43NS0zLjc1IDMuNzV6bTAtMjBjLTIuMDcwMyAwLTMuNzUtMS42Nzk3LTMuNzUtMy43NSAwLTIuMDcxOSAxLjY3OTctMy43NSAzLjc1LTMuNzUgMi4wNzAzIDAgMy43NSAxLjY3ODEgMy43NSAzLjc1IDAgMi4wNzAzLTEuNjc5NyAzLjc1LTMuNzUgMy43NXptMjAgMjBjLTIuMDcwMyAwLTMuNzUtMS42Nzk3LTMuNzUtMy43NSAwLTIuMDcxOSAxLjY3OTctMy43NSAzLjc1LTMuNzUgMi4wNzAzIDAgMy43NSAxLjY3ODEgMy43NSAzLjc1IDAgMi4wNzAzLTEuNjc5NyAzLjc1LTMuNzUgMy43NXoiLz4KPC9zdmc+Cg==",
+                        "height": "35px"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "verticalContentAlignment": "Center",
+                        "items": [
+                          {
+                            "type": "TextBlock",
+                            "text": "${if(dice, dice, '--')}",
+                            "wrap": true,
+                            "fontType": "Monospace",
+                            "size": "Medium",
+                            "weight": "Bolder",
+                            "color": "Accent"
+                          }
+                        ],
+                        "horizontalAlignment": "Left",
+                        "height": "stretch"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Image",
+                        "url": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjYWQ1YzBlIj4KCTxwYXRoIGQ9Im0yNi43NSA1Ljc4M2MtMy40NjI1IDAtNi4yNTAzIDIuODQ3OC02LjI1MDMgNi40OTk5IDAgMy42NTIxIDIuNzg3OCA2LjUwMDQgNi4yNTAzIDYuNTAwNGg4LjI0OTd2LTEzem0xMS4yNSAwdjEzaDI0di0xM3ptMjcgMHYxM2g4LjI1MDJjMy40NjI1IDAgNi4yNDk4LTIuODQ4MyA2LjI0OTgtNi41MDA0IDAtMy42NTIxLTIuNzg3My02LjQ5OTktNi4yNDk4LTYuNDk5OXptLTQ3IDE2Yy0xLjQxMDkgMC0yLjQ5OTYgMS4wODkyLTIuNDk5NiAyLjUwMDF2MjBjMCAxLjQxMDkgMS4wODg3IDIuNTAwMSAyLjQ5OTYgMi41MDAxaDEwLjV2LTIuNTAwMWMwLTEuNjQ0NyAxLjM1NTEtMi45OTk4IDIuOTk5OC0yLjk5OThoMi4wMDA0YzEuNjQ0NyAwIDIuOTk5OCAxLjM1NTEgMi45OTk4IDIuOTk5OHYyLjUwMDFoMjd2LTIuNTAwMWMwLTEuNjQ0NyAxLjM1NTYtMi45OTk4IDMuMDAwMy0yLjk5OThoMS45OTk5YzEuNjQ0NyAwIDIuOTk5OCAxLjM1NTEgMi45OTk4IDIuOTk5OHYyLjUwMDFoMTAuNWMxLjQxMDkgMCAyLjUwMDEtMS4wODkyIDIuNTAwMS0yLjUwMDF2LTIwYzAtMS40MTA5LTEuMDg5Mi0yLjUwMDEtMi41MDAxLTIuNTAwMXptMTMuNSAyMS41Yy0wLjU3MTMgMC0wLjk5OTk0IDAuNDI4NjUtMC45OTk5NCAwLjk5OTk0djhjMCAwLjU3MTMgMC40Mjg2NSAwLjk5OTk0IDAuOTk5OTQgMC45OTk5NGgyLjAwMDRjMC41NzEzIDAgMC45OTk5NC0wLjQyODY0IDAuOTk5OTQtMC45OTk5NHYtOGMwLTAuNTcxMjktMC40Mjg2NC0wLjk5OTk0LTAuOTk5OTQtMC45OTk5NHptMzUuMDAxIDBjLTAuNTcxMyAwLTEuMDAwNSAwLjQyODY1LTEuMDAwNSAwLjk5OTk0djhjMCAwLjU3MTMgMC40MjkxNiAwLjk5OTk0IDEuMDAwNSAwLjk5OTk0aDEuOTk5OWMwLjU3MTMgMCAwLjk5OTk0LTAuNDI4NjQgMC45OTk5NC0wLjk5OTk0di04YzAtMC41NzEyOS0wLjQyODY1LTAuOTk5OTQtMC45OTk5NC0wLjk5OTk0em0tNDYuNSA2LjQ5OTl2MzQuMzAxYzAgMS44MTU1IDEuMjYzIDMuMjk0MSAyLjk5OTggMy42Mjgydi0xNi42MzhjMC0zLjc2NjIgMy4wNTc2LTYuODU3NSA2LjgxMjUtNi44NTc1aDQwLjM3NWMzLjc1NDkgMCA2LjgxMjUgMy4wOTEzIDYuODEyNSA2Ljg1NzV2MTYuNjM4YzEuNzM2OS0wLjMzNDExIDMuMDAwMy0xLjgxMjcgMy4wMDAzLTMuNjI4MnYtMzQuMzAxaC04LjUwMDN2Mi41MDAxYzAgMS42NDQ3LTEuMzU1MSAyLjk5OTgtMi45OTk4IDIuOTk5OGgtMS45OTk5Yy0xLjY0NDcgMC0zLjAwMDMtMS4zNTUxLTMuMDAwMy0yLjk5OTh2LTIuNTAwMWgtMjd2Mi41MDAxYzAgMS42NDQ3LTEuMzU1MSAyLjk5OTgtMi45OTk4IDIuOTk5OGgtMi4wMDA0Yy0xLjY0NDcgMC0yLjk5OTgtMS4zNTUxLTIuOTk5OC0yLjk5OTh2LTIuNTAwMXptLTkuMDAwNSAxM2MtMC44NTY5NCAwLTEuNDk5NyAwLjY0MjcyLTEuNDk5NyAxLjQ5OTd2MTZjMCAwLjg1Njk0IDAuNjQyNzEgMS41MDAyIDEuNDk5NyAxLjUwMDJoNi4wMDAydi0xOXptNzIuMDAxIDB2MTloNi4wMDAyYzAuODU2OTUgMCAxLjQ5OTctMC42NDMyMyAxLjQ5OTctMS41MDAydi0xNmMwLTAuODU2OTQtMC42NDI3MS0xLjQ5OTctMS40OTk3LTEuNDk5N3ptLTUzLjE4OCA0LjQzMzNjLTIuMTMxMyAwLTMuODEyNyAxLjY4ODEtMy44MTI3IDMuODU3NnYxOS4yODVjMCAyLjE2OTUgMS42ODE0IDMuODU3NiAzLjgxMjcgMy44NTc2aDQwLjM3NWMyLjEzMTMgMCAzLjgxMjctMS42ODgxIDMuODEyNy0zLjg1NzZ2LTE5LjI4NWMwLTIuMTY5NS0xLjY4MTQtMy44NTc2LTMuODEyNy0zLjg1NzZ6bTE2LjE4NyA0LjA2NjlhMS41MDAxIDEuNSAwIDAgMSAxLjA2MDQgMC40MzkyNWwyLjk0MDQgMi45Mzk5IDIuOTM5NC0yLjkzOTlhMS41MDAxIDEuNSAwIDAgMSAyLjEyMDggMCAxLjUwMDEgMS41IDAgMCAxIDAgMi4xMjEzbC0zLjk5OTggMy45OTk4YTEuNTAwMSAxLjUgMCAwIDEtMi4xMjE4IDBsLTMuOTk5OC0zLjk5OThhMS41MDAxIDEuNSAwIDAgMSAwLTIuMTIxMyAxLjUwMDEgMS41IDAgMCAxIDEuMDYwNC0wLjQzOTI1eiIvPgo8L3N2Zz4K",
+                        "width": "35px",
+                        "horizontalAlignment": "Right"
+                      }
+                    ],
+                    "spacing": "Medium"
+                  },
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "items": [
+                          {
+                            "type": "TextBlock",
+                            "text": "${weight} kgs.",
+                            "wrap": true,
+                            "fontType": "Monospace",
+                            "size": "Medium",
+                            "weight": "Bolder",
+                            "color": "Warning"
+                          }
+                        ],
+                        "horizontalAlignment": "Left",
+                        "verticalContentAlignment": "Center",
+                        "height": "stretch"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "5px"
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "items": [
+                  {
+                    "type": "TextBlock",
+                    "text": "${description}",
+                    "wrap": true,
+                    "size": "Medium"
+                  }
+                ],
+                "separator": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "inventory-items-definition.json"
+      },
+      "run_for_functions": [
+        "getInventoryItems",
+        "postInventoryItem"
+      ]
+    }
+  ],
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "text": "How many items are weight 5 or more?"
+      },
+      {
+        "text": "Do I have any items of type 'food'?"
+      },
+      {
+        "text": "Store a `Scroll of Jump` into my inventory. It is a single-use scroll that allows the user to cast Enhance Leap as an action. It weights 0.02 kgrs. As image, use this URL: https://bg3.wiki/w/images/thumb/a/a1/Scroll_of_Jump_Faded.png/300px-Scroll_of_Jump_Faded.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+    "schema_version": "v2.2",
+    "name_for_human": "Short URLs",
+    "description_for_human": "API to convert long URLs into short.",
+    "namespace": "shorturls",
+    "functions": [
+        {
+            "name": "postShorten",
+            "description": "Converts a long URL into a short URL."            
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "OpenApi",
+            "auth": {
+                "type": "None"
+            },
+            "spec": {
+                "url": "short-url-definition.json"
+            },
+            "run_for_functions": [
+                "postShorten"
+            ]
+        }
+    ],
+    "capabilities": {
+        "conversation_starters": [
+            {
+                "text": "Please shorten this URL for me: https://www.microsoft.com"
+            },
+            {
+                "text": "Convert this URL https://www.encamina.com"
+            }
+        ]
+    }
+}

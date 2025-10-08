@@ -1,0 +1,216 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Inventory Items API",
+        "description": "API to streamline inventory items management.",
+        "version": "v1"
+    },
+    "servers": [
+        {
+            "url": "${{ITEMS_API_URL}}",
+            "description": "Production server"
+        }
+    ],
+    "paths": {
+        "/Inventory": {
+            "get": {
+                "tags": [
+                    "Inventory"
+                ],
+                "summary": "Get inventory items based on its name, type, or weight",
+                "description": "Returns detailed information about inventory items identified from filters like name of the item, type of item, or weight. Multiple filters can be used in combination to refine the list of inventory items returned",
+                "operationId": "getInventoryItems",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "The name of the item to retrieve.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "The type of the item to retrieve.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "weight",
+                        "in": "query",
+                        "description": "The weight of the item to retrieve.",
+                        "schema": {
+                            "type": "number",
+                            "format": "double"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response with a list of inventory items.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Inventory"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Inventory"
+                ],
+                "summary": "Adds a new item to the inventory.",
+                "description": "Adds a new item to the inventory.",
+                "operationId": "postInventoryItem",
+                "requestBody": {
+                    "description": "The item to add.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InventoryItem"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InventoryItem"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InventoryItem"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "The item was successfully created.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InventoryItem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/Inventory/{id}": {
+            "get": {
+                "tags": [
+                    "Inventory"
+                ],
+                "summary": "Get a single inventory by id",
+                "description": "Returns detailed information about one single inventory item given its unique identifier",
+                "operationId": "getInventoryItem",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "The unique identifier of the item to look for.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response with the found item.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Inventory"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "The item with the given ID was not found."
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Inventory": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/InventoryItem"
+                        },
+                        "description": "Gets or sets the items in the inventory.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the inventory of items."
+            },
+            "InventoryItem": {
+                "required": [
+                    "description",
+                    "imageUrl",
+                    "name",
+                    "type",
+                    "weight"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Gets or sets the unique identifier of the item.",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Gets or sets the name of the item.",
+                        "nullable": true
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Gets or sets a description of the item.",
+                        "nullable": true
+                    },
+                    "quote": {
+                        "type": "string",
+                        "description": "Gets or sets an optional quote that describes the story of this item.",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Gets or sets the type of the item.",
+                        "nullable": true
+                    },
+                    "weight": {
+                        "type": "number",
+                        "description": "Gets or sets the weight of the item.",
+                        "format": "double"
+                    },
+                    "dice": {
+                        "type": "string",
+                        "description": "Gets or sets the optional dice used for this item.",
+                        "nullable": true
+                    },
+                    "imageUrl": {
+                        "type": "string",
+                        "description": "Gets or sets the URL of the image of the item.",
+                        "format": "uri",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents an item in the inventory."
+            }
+        }
+    }
+}

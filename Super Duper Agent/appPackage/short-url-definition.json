@@ -1,0 +1,83 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "This is the API documentation for CleanURI.",
+    "version": "1.0.0",
+    "title": "CleanURI API"
+  },
+  "servers": [
+    {
+      "url": "https://cleanuri.com/api/v1"
+    }
+  ],
+  "paths": {
+    "/shorten": {
+      "post": {
+        "operationId": "postShorten",
+        "x-openai-isConsequential": true,
+        "summary": "Shorten a long URL",
+        "description": "Given a long URL, returns a short link.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "A long URL to be shortened.",
+                    "example": "http://google.com/"
+                  }
+                },
+                "required": [
+                  "url"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result_url": {
+                      "type": "string",
+                      "description": "Short link"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid URL format",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Information about the error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {},
+  "tags": [
+    {
+      "name": "shorten",
+      "description": "Operations related to URL shortening"
+    }
+  ]
+}

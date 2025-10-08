@@ -1,0 +1,33 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.2/schema.json",
+    "version": "v1.2",
+    "name": "Super Duper Agent ${{APP_NAME_SUFFIX}}",
+    "description": "Declarative agent created with Teams Toolkit",
+    "instructions": "$[file('instruction.txt')]",
+    "capabilities": [
+        {
+            "name": "GraphicArt"
+        },
+        {
+            "name": "CodeInterpreter"
+        },
+        {
+            "name": "OneDriveAndSharePoint",
+            "items_by_url": [
+                {
+                    "url": "${{SP_SITE_URL}}"
+                }
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "inventoryitems",
+            "file": "inventory-items-plugin.json"
+        },
+        {
+            "id": "shorturls",
+            "file": "short-url-plugin.json"
+        }
+    ]
+}
